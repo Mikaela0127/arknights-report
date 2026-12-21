@@ -30,11 +30,14 @@ venv/
 tmp/
 .cache/
 
-# Per-user Claude Code settings (a shared .claude/settings.json stays in version control)
-.claude/settings.local.json
-
 # Local-only copies kept out of iCloud sync and git (third-party code, dependencies)
 *.nosync/
 
-# Agent worktrees (build-review-verify workflow)
-.claude/worktrees/
+# Agent instructions and session notes never go to a remote
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+STATE.md
+.claude/
+.gemini/
