@@ -2,6 +2,8 @@
 
 [English](README.md) | 繁體中文 | [简体中文](README.zh-Hans.md)
 
+[![點個 Star 支持](https://img.shields.io/badge/%E9%BB%9E%E5%80%8B_Star_%E6%94%AF%E6%8C%81-f0b429?style=for-the-badge&logo=github&logoColor=1f2328)](https://github.com/Mikaela0127/arknights-report)
+
 兩個小網頁，從森空島讀取**你自己的**明日方舟紀錄，存在你的瀏覽器裡，整理成報告：
 
 - **衛戍協議戰報**：每一局都保存在本機。作戰風格評價分成「總評」與「盟約」兩個分頁，
@@ -13,8 +15,6 @@
 （`PEER_URL`）。登入方式與下面的隱私設計相同，但資料不共用：各站各自保存。
 
 森空島只顯示最近的對局。偶爾同步一次，網頁就會替你留下更早的紀錄。
-
-如果覺得這個專案有用，請點一個 star ⭐
 
 ## 你的登入資訊和資料會怎樣
 

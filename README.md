@@ -2,6 +2,8 @@
 
 English | [繁體中文](README.zh-Hant.md) | [简体中文](README.zh-Hans.md)
 
+[![Star this project](https://img.shields.io/badge/Star_this_project-f0b429?style=for-the-badge&logo=github&logoColor=1f2328)](https://github.com/Mikaela0127/arknights-report)
+
 Two small web pages that read **your own** Arknights records from Skland (森空岛), keep
 them in your browser, and turn them into reports:
 
@@ -19,8 +21,6 @@ methods and the privacy model below, but not storage: each keeps its own data.
 
 Skland only shows your latest matches. Sync now and then and the page keeps the older
 ones for you.
-
-If you find this project useful, please give it a star ⭐
 
 ## What happens to your login and your data
 
