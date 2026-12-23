@@ -9,6 +9,7 @@ import { LANGUAGES, initialLanguage, saveLanguage } from '../i18n.js'
 import { PLATFORMS, buildSnippet, detectPlatform, platformNames } from '../platform.js'
 import { SklandError, createClient, credFromCode, normalizeCred, readAccountToken } from '../skland.js'
 import { encodeQr, qrPath } from '../qr-code.js'
+import { waitForScan } from '../qr-poll.js'
 import { trackLayout } from '../layout.js'
 import { attachSlider } from '../slider.js'
 import { BOOTSTRAP_TOPIC, collectRogue, runsFromResponse, topicInfoFrom, topicOrder } from './core.js'
@@ -20,7 +21,6 @@ const $ = id => document.getElementById(id)
 const THEME_KEY = 'abr.theme' // shared with the Stronghold page
 const ROLE_KEY = 'abr.rogue.role' // role shown and updated here
 const TOPIC_KEY = 'abr.rogue.topic' // theme last shown
-const QR_POLL_MS = 2000
 const RUN_LIMIT = 20
 const SVG_NS = 'http://www.w3.org/2000/svg'
 
@@ -363,16 +363,13 @@ async function startQr() {
         drawQr(scanUrl)
         $('qr-status').textContent = t('qr.waiting')
         const until = Date.now() + Math.min(Number(expiresIn) || 0, 120_000)
-        let code = ''
-        while (!code) {
-            await pause(QR_POLL_MS)
-            if (!current()) return
-            if (Date.now() >= until) throw new RelayFailure('expired')
-            const result = await relay('/api/qr/check', { ticket })
-            if (!current()) return
-            if (result.status === 'scanned') $('qr-status').textContent = t('qr.scanned')
-            if (result.status === 'confirmed') code = result.code
-        }
+        const code = await waitForScan({
+            check: () => relay('/api/qr/check', { ticket }),
+            until, current, pause,
+            onScanned: () => { $('qr-status').textContent = t('qr.scanned') },
+            expired: () => new RelayFailure('expired')
+        })
+        if (!current()) return
         qrPhase = 'binding'
         setBusy(state.busy) // locks the paste-Cred button until this login is done
         clearQr()

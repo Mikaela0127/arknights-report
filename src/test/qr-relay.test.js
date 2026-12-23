@@ -193,7 +193,7 @@ test('API: same-origin JSON POST only, rate limited, errors mapped', async () =>
 
     assert.deepEqual(await (await post('/api/token/exchange', { token: 'abcdefgh' })).json(), { code: 'code-for-8' })
     let last
-    for (let i = 0; i < 6; i++) last = await post('/api/qr/start', {})
+    for (let i = 0; i < 12; i++) last = await post('/api/qr/start', {})
     assert.equal(last.status, 429)
 })
 
@@ -207,13 +207,14 @@ test('API: token exchange has an hourly cap per client on top of the minute one'
         method: 'POST', body: '{"token":"x"}', headers: { 'Content-Type': 'application/json', Origin: base }
     }).then(response => response.status)
     const statuses = []
-    for (let minute = 0; minute < 4; minute++) {
+    for (let minute = 0; minute < 6; minute++) {
         time = minute * 60_000
-        for (let i = 0; i < 6; i++) statuses.push(await exchange())
+        for (let i = 0; i < 13; i++) statuses.push(await exchange())
     }
-    // 6 a minute pass until 20 in the hour have been used.
-    assert.equal(statuses.filter(status => status === 200).length, 20)
-    assert.deepEqual(statuses.slice(18, 24), [200, 200, 429, 429, 429, 429])
+    // 12 a minute pass until 60 in the hour have been used.
+    assert.equal(statuses.filter(status => status === 200).length, 60)
+    assert.deepEqual(statuses.slice(0, 13), [...new Array(12).fill(200), 429])
+    assert.ok(statuses.slice(65).every(status => status === 429))
     time = 60 * 60_000
     assert.equal(await exchange(), 200)
 })

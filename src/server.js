@@ -20,7 +20,7 @@ const root = join(fileURLToPath(new URL('.', import.meta.url)), 'public')
 const rogueRoot = join(root, 'rogue')
 export const SITES = ['stronghold', 'rogue']
 // Files of the Stronghold site that the rogue site loads too, at the same root paths.
-const SHARED = new Set(['styles.css', 'theme.js', 'i18n.js', 'strings.js', 'platform.js', 'skland.js', 'md5.js', 'qr-code.js', 'slider.js', 'layout.js'])
+const SHARED = new Set(['styles.css', 'theme.js', 'i18n.js', 'strings.js', 'platform.js', 'skland.js', 'md5.js', 'qr-code.js', 'qr-poll.js', 'slider.js', 'layout.js'])
 const host = process.env.HOST || '127.0.0.1'
 const port = Number(process.env.PORT || 3001)
 
@@ -171,11 +171,13 @@ export function createAppServer({ relay = createQrRelay(), vaults = null, calibr
         calibration = null
     }
     const limits = {
-        start: [createLimiter({ limit: 6, windowMs: MINUTE, now }), createLimiter({ limit: 60, windowMs: MINUTE, now })],
-        check: [createLimiter({ limit: 90, windowMs: MINUTE, now }), createLimiter({ limit: 1200, windowMs: MINUTE, now })],
+        // Per address, but a campus or a phone carrier can put many players behind one: room
+        // for about ten logging in at once (a waiting code asks 30 times a minute).
+        start: [createLimiter({ limit: 12, windowMs: MINUTE, now }), createLimiter({ limit: 60, windowMs: MINUTE, now })],
+        check: [createLimiter({ limit: 300, windowMs: MINUTE, now }), createLimiter({ limit: 1200, windowMs: MINUTE, now })],
         // A player binds once in a while; the hourly cap keeps token probing off the passport.
-        token: [createLimiter({ limit: 6, windowMs: MINUTE, now }), createLimiter({ limit: 60, windowMs: MINUTE, now }),
-            createLimiter({ limit: 20, windowMs: 60 * MINUTE, now })],
+        token: [createLimiter({ limit: 12, windowMs: MINUTE, now }), createLimiter({ limit: 60, windowMs: MINUTE, now }),
+            createLimiter({ limit: 60, windowMs: 60 * MINUTE, now })],
         vaultRead: [createLimiter({ limit: 30, windowMs: MINUTE, now }), createLimiter({ limit: 600, windowMs: MINUTE, now })],
         vaultWrite: [createLimiter({ limit: 10, windowMs: MINUTE, now }), createLimiter({ limit: 120, windowMs: MINUTE, now }),
             createLimiter({ limit: 60, windowMs: 60 * MINUTE, now })],
