@@ -41,3 +41,8 @@ GEMINI.md
 STATE.md
 .claude/
 .gemini/
+
+# Design, research and draft notes stay on the owner's machine; docs/images is public
+/docs/*.md
+/docs/idea/
+/docs/drafts/
