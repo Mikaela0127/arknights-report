@@ -20,6 +20,29 @@ methods and the privacy model below, but not storage: each keeps its own data.
 Skland only shows your latest matches. Sync now and then and the page keeps the older
 ones for you.
 
+## What happens to your login and your data
+
+- **You never type your password here.** You log in on Hypergryph's or Skland's own site
+  or app. This page then uses a Cred, Skland's login credential, to read your records.
+- **What never reaches this site's server:** your Cred, and your matches in readable form.
+  Your browser asks Skland for them directly. The Cred is gone when you reload the page.
+- **What passes through the server:** with *Scan QR code* or *Official site*, a login
+  token that can access your Hypergryph account. The server swaps it for a one-time code
+  within a single request, and neither stores nor logs it. To avoid the server entirely,
+  use *Paste Cred* on a computer.
+- **What the server keeps, only if you turn it on:** an encrypted backup it cannot read,
+  and an anonymous summary of statistics that helps set the scoring. The page asks before
+  the first summary is sent, and saying no changes nothing else.
+- **How to delete it:** in the Data menu, first use *Delete my contributed data* and *Turn
+  off and delete backup*, then *Delete all stored matches*. Do it in that order: if you
+  clear your browser data first, that summary can no longer be deleted by hand. Either
+  one is deleted automatically after about 180 days without an update (summary) or use
+  (backup).
+- After using *Official site*, you can log out there to make the token stop working.
+
+You don't have to take this on trust: the code is all here, and [Privacy
+model](#privacy-model) has the technical details.
+
 Screenshots of the Stronghold Protocol report, made with synthetic data:
 
 ![Battle report: play-style evaluation (Overall tab), skill radar and totals](docs/images/overview-en.webp)
@@ -32,8 +55,8 @@ Screenshots of the Stronghold Protocol report, made with synthetic data:
 ## Privacy model
 
 - No accounts. The server serves the page and a login relay, which stores and logs
-  nothing. The only thing it stores is an opt-in recovery-code backup, and only as
-  ciphertext (see below).
+  nothing. It stores two things, both opt-in: a recovery-code backup, only as ciphertext,
+  and an anonymous calibration summary (see below).
 - Three ways to bind: paste a Cred from skland.com (computer), scan a QR code with
   the Skland app (computer and phone), or copy the account token shown at
   web-api.hypergryph.com/account/info/hg after logging in to the official site (works
@@ -58,6 +81,14 @@ Screenshots of the Stronghold Protocol report, made with synthetic data:
   - Entering the code on another device restores and merges everything.
   - The server cannot read a backup or recover a lost code.
   - Backups unused for 180 days are deleted.
+- Optional anonymous calibration summary (Stronghold Protocol site):
+  - Rounded statistics, such as difficulty ratios and time per round, used to set the
+    scoring scales. The page can show exactly what is sent.
+  - It holds no UID, name, Cred, token, match id, date, operator, alliance or strategy
+    name, and nothing about other players.
+  - It is stored under the hash of a random secret kept in the browser, without an IP
+    address, and replaced by each update.
+  - Summaries not updated for 180 days are deleted.
 - A strict Content-Security-Policy allows scripts only from the site itself, network
   requests only to the site itself (the login relay) and Skland's API, and images only
   from the site itself and Hypergryph's CDN.
