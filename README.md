@@ -30,8 +30,8 @@ If you find this project useful, please give it a star ⭐
   Your browser asks Skland for them directly. The Cred is gone when you reload the page.
 - **What passes through the server:** with *Scan QR code* or *Official site*, a login
   token that can access your Hypergryph account. The server swaps it for a one-time code
-  within a single request, and neither stores nor logs it. To avoid the server entirely,
-  use *Paste Cred* on a computer.
+  within a single request, and neither stores nor logs it. To log in without
+  sending any login token through the server, use *Paste Cred* on a computer.
 - **What the server keeps, only if you turn it on:** an encrypted backup it cannot read,
   and an anonymous summary of statistics that helps set the scoring. The page asks before
   the first summary is sent, and saying no changes nothing else.
@@ -92,7 +92,7 @@ Screenshots of the Stronghold Protocol report, made with synthetic data:
     address, and replaced by each update.
   - Summaries not updated for 180 days are deleted.
 - A strict Content-Security-Policy allows scripts only from the site itself, network
-  requests only to the site itself (the login relay) and Skland's API, and images only
+  requests only to the site itself (the login relay and the opt-in uploads) and Skland's API, and images only
   from the site itself and Hypergryph's CDN.
 
 ## Run locally
