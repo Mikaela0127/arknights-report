@@ -20,6 +20,8 @@ methods and the privacy model below, but not storage: each keeps its own data.
 Skland only shows your latest matches. Sync now and then and the page keeps the older
 ones for you.
 
+If you find this project useful, please give it a star ⭐
+
 ## What happens to your login and your data
 
 - **You never type your password here.** You log in on Hypergryph's or Skland's own site
