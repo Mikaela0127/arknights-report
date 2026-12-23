@@ -59,11 +59,22 @@ jobs:
           # A re-run gets a higher number than its first attempt, but stays below any later run.
           build=$(( RUN_NUMBER * 100 + RUN_ATTEMPT ))
           image="ghcr.io/${REPOSITORY,,}"
+          # GHCR sometimes drops an upload ("unknown blob"). Layers already uploaded are
+          # kept, so pushing the same image again only sends what is missing.
+          push() {
+            local try
+            for try in 1 2 3 4 5; do
+              if docker push "$1"; then return 0; fi
+              echo "push of $1 failed (attempt $try of 5)"
+              if (( try < 5 )); then sleep $(( try * 10 )); fi
+            done
+            return 1
+          }
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
           docker build --pull --label "org.opencontainers.image.version=build-$build" \
             --label "org.opencontainers.image.revision=$SHA" --label "release.build=$build" \
             -t "$image:build-$build" src
-          docker push "$image:build-$build"
+          push "$image:build-$build"
           digest="$(docker image inspect --format '{{index .RepoDigests 0}}' "$image:build-$build")"
           cosign sign --yes "$digest"
           # Move :release unless main has gained app changes since this commit: those
@@ -80,7 +91,7 @@ jobs:
           fi
           if [ -z "$newer" ]; then
             docker tag "$image:build-$build" "$image:release"
-            docker push "$image:release"
+            push "$image:release"
           else
             echo "main has newer app changes ($head); :release left alone"
           fi
